@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>I'm Sorry 🥲</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            width: 80%;
+            max-width: 450px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #e85f91;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        button {
+            background: #ed72a1;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #d9588b;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            animation: float 5s linear forwards;
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box" id="box">
+
+        <h1>I'm Sorry 🥲</h1>
+
+        <p>
+            I genuinely apologize. It was my mistake for not replying to you.
+            I didn't mean to ignore you or make you feel bad.
+        </p>
+
+        <button onclick="forgive()">Forgive me? 🥺</button>
+
+    </div>
+
+    <script>
+
+        function forgive() {
+            document.getElementById("box").innerHTML = `
+                <h1>Thank you 😭❤️</h1>
+
+                <p>
+                    Now come back and talk to me normally 💀❤️
+                </p>
+
+                <button onclick="location.reload()">Okayyy 😭</button>
+            `;
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        setInterval(createHeart, 700);
+
+    </script>
+
+</body>
+
+</html>
